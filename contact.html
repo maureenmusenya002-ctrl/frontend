@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Contact Us</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-auth="user">
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Client Business
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="login-btn">Login</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+
+        <h1>Contact Us</h1>
+
+        <p class="contact-intro">
+            Have a question or need one of our services?
+            Get in touch with us.
+        </p>
+
+
+        <div class="contact-container">
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+
+                <h2>Get In Touch</h2>
+
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <p>+254 700846761</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p>Dominicmalua@gmail.com</p>
+                </div>
+                <a href="https://wa.me/254700846761?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20services"
+   target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+  Chat with us on WhatsApp
+</a>
+
+                <div class="contact-item">
+                    <h3>Location</h3>
+                    <p>Kangemi,Mukeu court, Kenya</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Saturday: 8:00 AM - 6:00 PM</p>
+                </div>
+
+            </div>
+
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+
+                <h2>Send Us a Message</h2>
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                    autocomplete="name"
+                >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                    autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"
+                >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            required
+                    autocomplete="tel" inputmode="tel"
+                >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="message">
+                            Message
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            placeholder="Write your message here..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            &copy; 2026 DomkingCyber. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

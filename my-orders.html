@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>My Orders</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-auth="user">
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Client Business</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="login-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="services">
+        <h1>My Orders</h1>
+        <p class="services-intro">Orders you have placed with us.</p>
+        <div class="table-wrap orders-wrap">
+            <table class="orders-table">
+                <thead>
+                    <tr><th>#</th><th>Created</th><th>Service / Item</th><th>Qty</th><th>Booking</th><th>Total</th><th>Payment</th><th>Order Status</th><th></th></tr>
+                </thead>
+                <tbody id="myOrders"><tr><td colspan="9">Loading...</td></tr></tbody>
+            </table>
+        </div>
+        <div class="back-button"><a href="services.html" class="btn">Order a service</a></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 DomkingCyber. All Rights Reserved.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

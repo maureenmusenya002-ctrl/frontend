@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-auth="admin">
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Client Business</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="login-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="admin-section">
+        <h1>Admin Dashboard</h1>
+        <p class="services-intro">Manage the services customers see, and handle their orders.</p>
+
+        <div class="admin-notification-bar">
+            <div class="admin-notification-bell" aria-live="polite">
+                <span aria-hidden="true">🔔</span> Notifications <span id="notificationCount" class="notification-count">0</span>
+            </div>
+            <button type="button" id="enableNotificationsBtn" class="btn-small">Enable browser notifications</button>
+        </div>
+        <div class="admin-tabs">
+            <button type="button" class="tab-btn active" data-tab="tabServices">Services</button>
+            <button type="button" class="tab-btn" data-tab="tabBooking">Booking & Payment</button>
+            <button type="button" class="tab-btn" data-tab="tabOrders">Orders <span id="newOrderBadge" class="tab-count">0</span></button>
+            <button type="button" class="tab-btn" data-tab="tabMessages">Messages <span id="newMessageBadge" class="tab-count">0</span></button>
+        </div>
+
+        <!-- Services tab -->
+        <div id="tabServices" class="tab-panel active">
+            <div class="admin-grid">
+                <form id="addServiceForm" class="admin-card">
+                    <h2>Add a Service</h2>
+                    <div class="form-group">
+                        <label for="svcName">Service name</label>
+                        <input type="text" id="svcName" placeholder="e.g. Typing" required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="svcSummary">Short summary (shown on the services page)</label>
+                        <input type="text" id="svcSummary" placeholder="One sentence" required maxlength="1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="svcIntro">Intro (shown on the service page)</label>
+                        <textarea id="svcIntro" rows="3" maxlength="2000" placeholder="Optional - defaults to the summary"></textarea>
+                    </div>
+
+                    <label class="offerings-label">What customers can order</label>
+                    <div id="offeringRows"></div>
+                    <button type="button" id="addOfferingBtn" class="btn-small">+ Add item</button>
+
+                    <button type="submit" class="submit-btn">Add Service</button>
+                </form>
+
+                <div class="admin-card">
+                    <h2>Current Services</h2>
+                    <div id="adminServiceList" class="admin-list">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking and payment configuration -->
+        <div id="tabBooking" class="tab-panel">
+            <form id="bookingSettingsForm" class="admin-card">
+                <h2>Booking Availability</h2>
+                <p>Choose days and opening hours customers can book.</p>
+                <div class="form-group"><label>Available days</label><div class="days-picker">
+                    <label><input type="checkbox" name="bookingDay" value="MONDAY"> Mon</label><label><input type="checkbox" name="bookingDay" value="TUESDAY"> Tue</label><label><input type="checkbox" name="bookingDay" value="WEDNESDAY"> Wed</label><label><input type="checkbox" name="bookingDay" value="THURSDAY"> Thu</label><label><input type="checkbox" name="bookingDay" value="FRIDAY"> Fri</label><label><input type="checkbox" name="bookingDay" value="SATURDAY"> Sat</label><label><input type="checkbox" name="bookingDay" value="SUNDAY"> Sun</label>
+                </div></div>
+                <div class="form-group"><label for="bookingOpen">Opening time</label><input type="time" id="bookingOpen" required></div>
+                <div class="form-group"><label for="bookingClose">Closing time</label><input type="time" id="bookingClose" required></div>
+                <div class="form-group"><label for="bookingSlot">Appointment interval (minutes)</label><input type="number" id="bookingSlot" min="5" max="240" required></div>
+                <div class="form-group"><label for="bookingBlocked">Blocked dates (comma-separated YYYY-MM-DD)</label><input type="text" id="bookingBlocked" placeholder="2026-12-25, 2026-12-26"></div>
+                <h2>Payment Instructions</h2>
+                <div class="form-group"><label for="paymentType">Payment method customers should use</label><select id="paymentType"><option value="TILL">M-Pesa Till</option><option value="PAYBILL">Paybill</option><option value="POCHI">Pochi</option></select></div>
+                <div class="form-group"><label for="paymentTill">Till number</label><input id="paymentTill" type="text"></div>
+                <div class="form-group"><label for="paymentPaybill">Paybill number</label><input id="paymentPaybill" type="text"></div>
+                <div class="form-group"><label for="paymentAccount">Paybill account number</label><input id="paymentAccount" type="text"></div>
+                <div class="form-group"><label for="paymentPochi">Pochi phone number</label><input id="paymentPochi" type="text"></div>
+                <div class="form-group"><label for="paymentName">Payment recipient/business name</label><input id="paymentName" type="text"></div>
+                <button class="submit-btn" type="submit">Save Booking & Payment Settings</button>
+            </form>
+        </div>
+
+
+        <!-- Orders tab -->
+        <div id="tabOrders" class="tab-panel">
+            <div class="admin-card">
+                <h2>Customer Orders</h2>
+                <div class="table-wrap">
+                    <table class="orders-table">
+                        <thead>
+                            <tr><th>#</th><th>Created</th><th>Customer</th><th>Service / Item</th><th>Booking</th><th>Price</th><th>Transaction</th><th>Payment</th><th>Order Status</th><th>Documents</th></tr>
+                        </thead>
+                        <tbody id="adminOrders"><tr><td colspan="9">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- Messages tab -->
+        <div id="tabMessages" class="tab-panel">
+            <div class="admin-card">
+                <h2>Customer Messages</h2>
+                <p>New messages appear automatically. Use the email link to reply to a client.</p>
+                <div class="table-wrap">
+                    <table class="orders-table">
+                        <thead><tr><th>Date</th><th>Customer</th><th>Email</th><th>Phone</th><th>Message</th></tr></thead>
+                        <tbody id="adminMessages"><tr><td colspan="5">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 DomkingCyber. All Rights Reserved.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
